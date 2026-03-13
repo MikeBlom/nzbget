@@ -160,57 +160,83 @@ $(document).ready(function()
 	Frontend.init();
 	var lightThemeStyleSheet = 'light-theme.css';
 	var darkThemeStyleSheet = 'dark-theme.css';
-	var themeToggleBtn = $('#ThemeToggle');
 	var themeStyleSheet = $('#ThemeStyleSheet');
-	var darkThemeToggleBtn = $('<i class="material-icon" title="Switch to dark theme">dark_mode</i>');
-	var lightThemeToggleBtn = $('<i class="material-icon" title="Switch to light theme">light_mode</i>');
 	var savedTheme = getSavedTheme();
 
-	if (!savedTheme)
-	{
-		turnOnThemeDependingOnSystemTheme();
+	// 1. Language Setup
+	var $langSelect = $('#LanguageSelect');
+	var langs = I18n.getAvailableLangs();
+	var currentLang = I18n.getCurrentLang();
+
+	langs.forEach(function(lang) {
+		var selected = (lang.code === currentLang) ? 'selected' : '';
+		var option = $('<option value="' + lang.code + '" ' + selected + '>' + lang.name + '</option>');
+		$langSelect.append(option);
+	});
+
+	$langSelect.click(function(e) {
+		e.stopPropagation();
+	});
+
+	$langSelect.change(function() {
+		I18n.setLanguage($(this).val());
+	});
+
+	// 2. Unit Setup
+	function updateUnitUI() {
+		$('.unit-btn').removeClass('btn-active');
+		$('.unit-btn[data-val="' + I18n.getSpeedUnit() + '"]').addClass('btn-active');
 	}
-	else
-	{
-		if (savedTheme == 'light')
-		{
-			turnOnLightTheme();
+	
+	updateUnitUI();
+
+	$('.unit-btn').click(function(e) {
+		e.preventDefault();
+		e.stopPropagation();
+		
+		var selectedUnit = $(this).attr('data-val');
+		if (selectedUnit !== I18n.getSpeedUnit()) {
+			I18n.setSpeedUnit(selectedUnit);
 		}
-		else
-		{
-			turnOnDarkTheme();
-		}
+	});
+
+	// 3. Theme Setup
+	function updateThemeUI() {
+		$('.theme-btn').removeClass('btn-active');
+		var current = isDarkTheme() ? 'dark' : 'light';
+		$('.theme-btn[data-val="' + current + '"]').addClass('btn-active');
 	}
 
-	subscribe();
+	if (!savedTheme) turnOnThemeDependingOnSystemTheme();
+	else if (savedTheme === 'light') turnOnLightTheme();
+	else turnOnDarkTheme();
+	
+	updateThemeUI();
+
+	$('.theme-btn').click(function(e) {
+		e.preventDefault();
+		e.stopPropagation();
+
+		var selectedTheme = $(this).attr('data-val');
+		if (selectedTheme === 'dark' && !isDarkTheme()) {
+			turnOnDarkTheme();
+			saveTheme('dark');
+			updateThemeUI();
+		} else if (selectedTheme === 'light' && isDarkTheme()) {
+			turnOnLightTheme();
+			saveTheme('light');
+			updateThemeUI();
+		}
+	});
 
 	function saveTheme(theme)
 	{
 		window.localStorage.setItem('Theme', theme);
 	}
 
-	function turnOnThemeDependingOnSystemTheme()
-	{
-		if (isSystemThemeDark()) 
-		{
-			turnOnDarkTheme();
-		} else 
-		{
-			turnOnLightTheme();
-		}
-	}
-
-	function turnOnLightTheme()
-	{
-		themeStyleSheet.attr('href', lightThemeStyleSheet);
-		themeToggleBtn.children().replaceWith(darkThemeToggleBtn);
-	}
-
-	function turnOnDarkTheme()
-	{
-		themeStyleSheet.attr('href', darkThemeStyleSheet);
-		themeToggleBtn.children().replaceWith(lightThemeToggleBtn);
-	}
+	function turnOnThemeDependingOnSystemTheme() { if (isSystemThemeDark()) turnOnDarkTheme(); else turnOnLightTheme(); }
+	function turnOnLightTheme() { themeStyleSheet.attr('href', lightThemeStyleSheet); }
+	function turnOnDarkTheme() { themeStyleSheet.attr('href', darkThemeStyleSheet); }
 
 	function getSavedTheme()
 	{
@@ -224,25 +250,11 @@ $(document).ready(function()
 
 	function isDarkTheme()
 	{
-		return themeStyleSheet.attr('href') === lightThemeStyleSheet;
-	}
-
-	function subscribe()
-	{
-		themeToggleBtn.on('click', function() {
-			if (isDarkTheme()) 
-			{
-				turnOnDarkTheme();
-				saveTheme('dark')
-			} else 
-			{
-				turnOnLightTheme();
-				saveTheme('light');
-			}
-		});
+		return themeStyleSheet.attr('href') === darkThemeStyleSheet;
 	}
 });
 
+	var switchingTheme = false;
 
 /*** FRONTEND MAIN PAGE ***********************************************************/
 
@@ -263,11 +275,6 @@ var Frontend = (new function($)
 	this.init = function()
 	{
 		window.onerror = error;
-
-		if (!checkBrowser())
-		{
-			return;
-		}
 
 		$('#FirstUpdateInfo').show();
 
@@ -310,6 +317,8 @@ var Frontend = (new function($)
 
 		initialized = true;
 
+		I18n.translatePage();
+
 		authorize();
 	}
 
@@ -333,17 +342,6 @@ var Frontend = (new function($)
 		$(window).scroll(windowScrolled);
 	}
 
-	function checkBrowser()
-	{
-		if ($.browser.msie && parseInt($.browser.version, 10) < 9)
-		{
-			$('#FirstUpdateInfo').hide();
-			$('#UnsupportedBrowserIE8Alert').show();
-			return false;
-		}
-		return true;
-	}
-
 	function error(message, source, lineno)
 	{
 		if (source == '')
@@ -353,7 +351,7 @@ var Frontend = (new function($)
 		}
 
 		$('#FirstUpdateInfo').hide();
-		$('#ErrorAlert-title').text('Error in ' + source + ' (line ' + lineno + ')');
+		$('#ErrorAlert-title').text(I18n.translate('msg_error_in_source', source, lineno));
 		$('#ErrorAlert-text').text(message);
 		$('#ErrorAlert').show();
 
@@ -446,6 +444,7 @@ var Frontend = (new function($)
 		switch (activeTab)
 		{
 			case 'Config': Config.shown(); break;
+			case 'Statistics': Statistics.redraw(); break;
 		}
 	}
 
@@ -548,7 +547,6 @@ var Frontend = (new function($)
 		resizeNavbar();
 
 		alignPopupMenu('#PlayMenu');
-		alignPopupMenu('#RefreshMenu');
 		alignPopupMenu('#RssMenu');
 		alignPopupMenu('#StatDialog_MonthMenu', true);
 
@@ -720,7 +718,6 @@ var Frontend = (new function($)
 		$('#HistoryTable').toggleClass('table-check', !UISettings.miniTheme || UISettings.showEditButtons);
 
 		alignPopupMenu('#PlayMenu');
-		alignPopupMenu('#RefreshMenu');
 		alignPopupMenu('#RssMenu');
 		alignPopupMenu('#StatDialog_MonthMenu', true);
 
@@ -832,7 +829,7 @@ var Refresher = (new function($)
 	this.init = function()
 	{
 		RPC.rpcUrl = UISettings.rpcUrl;
-		RPC.connectErrorMessage = 'Cannot establish connection to NZBGet.'
+		RPC.connectErrorMessage = I18n.translate('msg_cannot_establish_connection');
 		RPC.defaultFailureCallback = rpcFailure;
 		RPC.next = loadNext;
 		RPC.safeMethods = [
@@ -860,7 +857,8 @@ var Refresher = (new function($)
 			'testdiskspeed',
 		];
 
-		$('#RefreshMenu li a').click(refreshIntervalClick);
+		$('#RefreshSelect').click(function(e) { e.stopPropagation(); });
+		$('#RefreshSelect').change(refreshIntervalChange);
 		$('#RefreshButton').click(refreshClick);
 		updateRefreshMenu();
 	}
@@ -1063,9 +1061,9 @@ var Refresher = (new function($)
 		}
 	}
 
-	function refreshIntervalClick()
+	function refreshIntervalChange()
 	{
-		var data = $(this).parent().attr('data');
+		var data = $(this).val();
 		UISettings.refreshInterval = parseFloat(data);
 		scheduleNextRefresh();
 		updateRefreshMenu();
@@ -1080,14 +1078,15 @@ var Refresher = (new function($)
 
 	function updateRefreshMenu()
 	{
-		Util.setMenuMark($('#RefreshMenu'), UISettings.refreshInterval);
+		$('#RefreshSelect').val(UISettings.refreshInterval);
 	}
 }(jQuery));
 
 
 function TODO(text)
 {
-	$('#Notif_NotImplemented_Param').html(text === undefined ? '' : ': ' + text);
+	var txt = I18n.translate('not_implemented');
+	$('#Notif_NotImplemented_Param').html(txt === undefined ? '' : ': ' + txt);
 	PopupNotification.show('#Notif_NotImplemented');
 }
 
@@ -1185,7 +1184,16 @@ var AlertDialog = (new function($)
 
 	this.showModal = function(title, text)
 	{
-		$('#AlertDialog_Title').html(title);
+		var translatedTitle = title;
+
+		if (I18n.translate)
+		{
+			if (title === 'Error') translatedTitle = I18n.translate('sysinfo_error');
+			else if (title === 'Alert') translatedTitle = I18n.translate('alert_dialog_title');
+			else translatedTitle = I18n.translate(title);
+		}
+
+		$('#AlertDialog_Title').html(translatedTitle);
 		$('#AlertDialog_Text').html(text);
 		Util.centerDialog($AlertDialog, true);
 		$AlertDialog.modal();

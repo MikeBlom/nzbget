@@ -105,6 +105,10 @@ th {
     overflow-x: auto;
 }
 
+.dropdown-menu__lang-menu {
+    min-width: 80px;
+}
+
 .test-server-dropdwon-menu {
     min-width: 210px;
     left: -110px;
@@ -142,6 +146,10 @@ th {
 
 .system-health-badge {
     vertical-align: text-bottom;
+}
+
+.text-uppercase {
+    text-transform: uppercase;
 }
 
 .system-health-badge--important {
@@ -407,7 +415,6 @@ body.navfixed.scrolled .navbar-fixed-top .navbar-inner {
     margin-right: 10px;
     padding-top: 2px;
     cursor: pointer;
-    width: 86px;
 }
 
 #InfoBlock div {
@@ -511,7 +518,6 @@ body.navfixed.scrolled .navbar-fixed-top .navbar-inner {
 .navbar-search .search-query,
 .navbar-search .search-query:focus,
 .navbar-search .search-query.focused {
-    width: 130px;
     padding: 3px 28px 3px 25px;
     -webkit-border-radius: 12px;
     -moz-border-radius: 12px;
@@ -635,6 +641,8 @@ ul.dropdown-menu > li > a.has-table {
 
 ul.dropdown-menu > li > a > i {
     margin-right: 5px;
+    width: 16px;
+    text-align: center;
 }
 
 /* BEGIN: Icons */
@@ -1227,7 +1235,6 @@ td.dropdown-cell {
     padding: 0;
 }
 
-th.dropafter-cell,
 td.dropafter-cell {
     padding-left: 0;
 }
@@ -1260,6 +1267,7 @@ table th.priority-cell {
 
 table td.priority-cell {
     width: 16px;
+    text-align: center;
 }
 
 td.dropdown-cell.priority-cell > div {
@@ -1390,7 +1398,6 @@ textarea[readonly],
 }
 
 .modal-mini {
-    width: 420px;
     margin-left: -210px;
 }
 
@@ -1816,6 +1823,7 @@ ul.help > li {
     margin-right: 15px;
     font-size: 16px;
     font-weight: bold;
+    text-transform: uppercase;
 }
 
 .config-header .btn-group {
@@ -2137,6 +2145,9 @@ tr.drag-source > td > * {
     visibility: hidden !important;
 }
 
+/* --- UI Settings Dropdown Panel --- */
+
+
 /****************************************************************************/
 /* SMARTPHONE THEME */
 
@@ -2421,6 +2432,10 @@ body.phone,
 }
 
 /* CONTROLS AROUND DATATABLE */
+.records-label {
+	padding: 0 5px;
+}
+
 .phone .records-label {
     display: none;
 }
@@ -2550,7 +2565,61 @@ body.phone,
 }
 
 .phone .btn-toolbar .btn-group {
-    margin-right: 0;
+    margin-right: 5px;
+}
+
+/* --- UI Settings Dropdown Panel --- */
+.menu-header {
+    padding: 3px 20px;
+}
+
+.settings-menu-panel {
+    width: 181px;
+    padding: 10px;
+}
+
+.settings-menu-header {
+    padding-left: 0;
+    padding-bottom: 5px;
+}
+
+.settings-menu-divider {
+    margin-top: 10px;
+}
+
+/* Flexbox containers for segmented switches */
+.switch-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.switch-group {
+    display: flex;
+    width: 100%;
+}
+
+.switch-group.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.scrollable-menu {
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Individual segment buttons */
+.switch-btn {
+    flex: 1 1 0;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+}
+
+.switch-btn-icon {
+    font-size: 16px;
+    vertical-align: text-bottom;
 }
 
 .phone .btn-toolbar .input-prepend .add-on,
@@ -2799,22 +2868,24 @@ input[type="date"] {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 560px) {
     #SearchBlock {
         width: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
     }
-}
 
-@media (max-width: 560px) {
     .phone .search-clear {
         right: 25px;
     }
 
     .list-item--nested a {
         padding-left: 0px !important;
+    }
+    
+    .settings-menu-panel {
+        width: 225px;
     }
 }
 
@@ -2836,3 +2907,10 @@ input[type="date"] {
     }
 }
 /* END: MEDIA SMALL SCREENS */
+
+#ConfigNav.nav-list a {
+    text-transform: uppercase;
+}
+
+#ConfigInfo p a.option,
+#ConfigInfo p em strong,
