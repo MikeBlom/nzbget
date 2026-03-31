@@ -817,7 +817,7 @@ void Options::SetOption(const char* optname, const char* value)
 	CString curvalue;
 
 #ifndef WIN32
-	if (value && (value[0] == '~') && (value[1] == '/'))
+	if (value && strncmp(value, "~/", 2) == 0)
 	{
 		if (m_noDiskAccess)
 		{
