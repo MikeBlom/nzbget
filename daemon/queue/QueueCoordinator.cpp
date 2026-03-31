@@ -213,11 +213,15 @@ void QueueCoordinator::Run()
 			if (hasMoreArticles && canProceed && (!g_WorkState->GetTempPauseDownload() || fileInfo->GetExtraPriority()))
 			{
 				NntpConnection* connection = nullptr;
-				NewsServer* desiredServer = g_ServerPool->GetServerById(fileInfo->GetNzbInfo()->GetDesiredServerId());
-
-				if (desiredServer)
+			
+				if (fileInfo->GetNzbInfo()->HasDesiredServer())
 				{
-					connection = g_ServerPool->GetConnection(desiredServer->GetLevel(), desiredServer, nullptr);
+					int desiredServerId = fileInfo->GetNzbInfo()->GetDesiredServerId();
+					NewsServer* desiredServer = g_ServerPool->GetServerById(desiredServerId);
+					if (desiredServer)
+					{
+						connection = g_ServerPool->GetConnection(desiredServer->GetLevel(), desiredServer, nullptr);
+					}
 				}
 				else
 				{
