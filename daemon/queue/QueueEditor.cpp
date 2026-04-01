@@ -457,6 +457,11 @@ bool QueueEditor::InternEditList(ItemList* itemList,
 void QueueEditor::PrepareList(ItemList* itemList, IdList* idList,
 	DownloadQueue::EEditAction action, int offset)
 {
+	if (!itemList || !idList)
+	{
+		return;
+	}
+
 	if (action == DownloadQueue::eaFileMoveTop || action == DownloadQueue::eaGroupMoveTop)
 	{
 		offset = -MAX_ID;

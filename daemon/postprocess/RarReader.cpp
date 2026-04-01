@@ -394,7 +394,7 @@ bool RarVolume::ReadRar5Volume(DiskFile& file)
 			break;
 		}
 
-		else if (block.type < 1 || block.type > 5)
+		else
 		{
 			// inlvaid block type
 			return false;

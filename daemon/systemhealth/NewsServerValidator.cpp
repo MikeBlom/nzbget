@@ -1,7 +1,7 @@
 /*
  *  This file is part of nzbget. See <https://nzbget.com>.
  *
- *  Copyright (C) 2025 Denis <denis@nzbget.com>
+ *  Copyright (C) 2025-2026 Denis <denis@nzbget.com>
  *
  *  This program is free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -162,7 +162,7 @@ Status ServerJoinGroupValidator::Validate() const
 {
 	if (!m_server.GetActive()) return Status::Ok();
 
-	int join = m_server.GetJoinGroup();
+	int join = m_server.GetGroup();
 	if (join < 0 || join > 99)
 	{
 		return Status::Error("JoinGroup must be between 0 and 99");

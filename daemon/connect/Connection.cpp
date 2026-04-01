@@ -186,13 +186,13 @@ bool Connection::Disconnect()
 		return true;
 	}
 
-	bool res = DoDisconnect();
+	DoDisconnect();
 
 	m_status = csDisconnected;
 	m_socket = INVALID_SOCKET;
 	m_bufAvail = 0;
 
-	return res;
+	return true;
 }
 
 bool Connection::Bind()
