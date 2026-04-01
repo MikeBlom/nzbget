@@ -3700,7 +3700,7 @@ var ExtensionManager = (new function($)
 		extensions.forEach(function(ext, i) {
 			var raw = $('<tr></tr>')
 				.append(getExtActiveStatusCell(ext))
-				.append(getCeneteredTextCell(ext.displayName))
+				.append(getCeneteredTextCell(ext.name))
 				.append(getTextCell(ext.about))
 				.append(getCeneteredTextCell(ext.version))
 				.append(getHomepageCell(ext))

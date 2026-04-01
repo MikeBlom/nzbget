@@ -1,26 +1,19 @@
 {
     "__LOCALES__": {
-        "cs": "Čeština",
-        "da": "Dansk",
         "de": "Deutsch",
         "el": "Ελληνικά",
         "en": "English",
         "es": "Español",
-        "fi": "Suomi",
         "fr": "Français",
+        "hr": "Hrvatski",
         "hu": "Magyar",
+        "id": "Bahasa Indonesia",
         "it": "Italiano",
-        "nb": "Norsk Bokmål",
         "nl": "Nederlands",
         "pl": "Polski",
-        "pt_BR": "Português (Brasil)",
-        "pt_PT": "Português (Portugal)",
-        "ro": "Română",
+        "pt": "Português",
         "ru": "Русский",
-        "sr": "Српски",
-        "sv": "Svenska",
-        "tr": "Türkçe",
-        "uk": "Українська"
+        "tr": "Türkçe"
     },
     "play_btn_paused": {
         "message": "Download paused (click to resume) $1",
@@ -775,8 +768,8 @@
         "description": "Label indicating the overall total data usage or bandwidth."
     },
     "stat_article_statistics": {
-        "message": "Articles (total / completion)",
-        "description": "Articles' are technical data blocks/segments of a file, NOT text stories. Use terms like 'Parts', 'Segments', or 'Blocks'. 'Completion' means 'Availability' or 'Integrity'. Do not translate as 'Written Articles' or 'Newspaper stories'."
+        "message": "Articles",
+        "description": "Articles' are technical data blocks/segments of a file. Use terms like 'Segments', 'Parts', or 'Blocks'. Avoid 'Newspaper/Text articles'."
     },
     "stat_success_failed": {
         "message": "Success/Failed",
@@ -784,7 +777,7 @@
     },
     "stat_completion": {
         "message": "Completion",
-        "description": "Label for data availability percentage on the server. Indicates if the file is whole/complete. In many languages, translate as 'Availability' or 'Integrity'. DO NOT translate as 'Ending', 'Finishing' or 'Task completion'."
+        "description": "Label for data availability percentage on the server. Indicates if the file is whole/complete. In many languages, translate as 'Integrity'. Do not translate as 'Ending', 'Finishing' or 'Task completion'."
     },
     "btn_server_config": {
         "message": "Config",
@@ -1316,7 +1309,7 @@
     },
     "sysinfo_article_cache": {
         "message": "Article cache",
-        "description": "RAM buffer for incoming data segments (articles) before disk write. Use terms for 'Data blocks cache', 'Part buffer', or 'Segment cache'. Avoid 'Newspaper/Text articles'."
+        "description": "RAM buffer for incoming data segments (articles) before disk write. Use terms for 'Segments buffer', 'Parts buffer', 'Data blocks buffer'. Avoid 'Newspaper/Text articles'."
     },
     "sysinfo_ip": {
         "message": "Private / Public IP",
@@ -1880,11 +1873,11 @@
     },
     "edit_col_articles": {
         "message": "Articles",
-        "description": "Table column for total count of data blocks. se terms for 'Parts', 'Blocks' or 'Segments'. DO NOT use 'Newspaper stories' or 'Text articles'."
+        "description": "Table column for total count of data blocks. Use terms for 'Segments', 'Parts', 'Data blocks'. Avoid 'Newspaper/Text articles'."
     },
     "edit_col_art_percent": {
         "message": "Art. %",
-        "description": "Percentage of available data blocks. Use abbreviation for 'Parts' or 'Segments'. DO NOT use 'Article' in a journalism sense."
+        "description": "Percentage of available data blocks. Use terms for 'Segments', 'Parts', 'Data blocks'. Avoid 'Newspaper/Text articles'."
     },
     "edit_col_success": {
         "message": "Success",
@@ -1976,7 +1969,7 @@
     },
     "action_retry_failed": {
         "message": "Retry Failed Articles",
-        "description": "Menu item in history to retry downloading failed articles. Note: 'Articles' refers to Usenet articles/parts/chunks. In some languages 'parts' or 'chunks' is a better translation."
+        "description": "Menu item in history to retry downloading failed articles. Use terms for 'Segments', 'Parts', 'Data blocks'. Avoid 'Newspaper/Text articles;."
     },
     "btn_rematch": {
         "message": "Rematch",
@@ -2068,7 +2061,7 @@
     },
     "label_articles_total_completion": {
         "message": "Articles (total/completion)",
-        "description": "UI Label for Usenet data stats. 'Articles' are technical data segments/blocks (not text stories). 'Completion' refers to the availability percentage of these blocks on the server (whether the file is 100% whole/complete). Use terms for 'Data blocks' and 'Availability' if a literal translation of 'Articles' or 'Completion' sounds unnatural in your language."
+        "description": "UI Label for Usenet data stats. 'Articles' are technical data segments/blocks (not text stories). 'Completion' refers to the integrity percentage of these blocks on the server (whether the file is 100% whole/complete). Use terms for 'Segments', 'Parts', 'Data blocks' and 'Integrity'. Avoid 'Newspaper/Text articles' or 'Ending/Finishing'."
     },
     "help_feed_filter_title": {
         "message": "Help: Filter for RSS Feed",
@@ -2216,7 +2209,7 @@
     },
     "downloads_delete_help_desc2": {
         "message": "If you choose to keep already downloaded files, the downloads can be moved back to download queue using commands $1Download remaining files$2 and $3Retry failed articles$4.",
-        "description": "Help text. Downloads UI text. $1 is a dynamic value/HTML tag; $2 is a dynamic value/HTML tag; $3 is a dynamic value/HTML tag; $4 is a dynamic value/HTML tag"
+        "description": "Help text. Downloads UI text. Use terms for 'Segments', 'Parts', 'Data blocks'. Avoid 'Newspaper/Text articles'. $1 is a dynamic value/HTML tag; $2 is a dynamic value/HTML tag; $3 is a dynamic value/HTML tag; $4 is a dynamic value/HTML tag"
     },
     "downloads_delete_help_desc3": {
         "message": "If you delete downloads without creating of history records the duplicate check may not be able to detect duplicates and the same file or a duplicate may be queued later from RSS feed or other source.",
@@ -2756,7 +2749,7 @@
     },
     "notif_history_retry_failed": {
         "message": "Retrying failed articles",
-        "description": "Notification text. Notification popup text"
+        "description": "Notification text. Notification popup text. Use terms for 'Segments', 'Parts', 'Data blocks'. Avoid 'Newspaper/Text articles."
     },
     "notif_history_cannot_mark_url": {
         "message": "Cannot mark URL-records",
